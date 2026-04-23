@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcceqvo5na4xh"
+path="res://.godot/imported/SpotiDownloader.com - Cantina Band - John Williams.mp3-282be90f57e1ec9adb9d105522de9fff.mp3str"
+
+[deps]
+
+source_file="res://Music/SpotiDownloader.com - Cantina Band - John Williams.mp3"
+dest_files=["res://.godot/imported/SpotiDownloader.com - Cantina Band - John Williams.mp3-282be90f57e1ec9adb9d105522de9fff.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

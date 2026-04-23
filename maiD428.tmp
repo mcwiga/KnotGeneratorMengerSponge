@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://bpvxq2imjmi4k"]
+
+[ext_resource type="PackedScene" uid="uid://dca2s3tb147x2" path="res://menger_sponge.tscn" id="1_3s2t8"]
+[ext_resource type="Script" path="res://main_scene.gd" id="1_18tu0"]
+[ext_resource type="Script" path="res://Camera3D.gd" id="3_aduio"]
+[ext_resource type="Script" path="res://2DDrawingScript.gd" id="4_pivhx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dcxo4"]
+sky_top_color = Color(0.807843, 0.517647, 0, 1)
+sky_horizon_color = Color(0.764706, 0.843137, 0.898039, 1)
+sky_curve = 0.184672
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.298039, 0.305882, 0.313726, 1)
+ground_curve = 0.0918961
+sun_angle_max = 10.0
+sun_curve = 0.212132
+
+[sub_resource type="Sky" id="Sky_bd71k"]
+sky_material = SubResource("ProceduralSkyMaterial_dcxo4")
+
+[sub_resource type="Environment" id="Environment_bfkye"]
+background_mode = 2
+sky = SubResource("Sky_bd71k")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="MainScene" type="Node3D"]
+script = ExtResource("1_18tu0")
+
+[node name="MengerSponge" parent="." instance=ExtResource("1_3s2t8")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_bfkye")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, -2.86929)
+script = ExtResource("3_aduio")
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[node name="GUI" type="Node" parent="."]
+
+[node name="KnotDiagram" type="Node2D" parent="GUI"]
+position = Vector2(8, 0)
+script = ExtResource("4_pivhx")
+
+[node name="Control" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HideSponge" type="Button" parent="GUI/Control"]
+layout_mode = 0
+offset_left = -208.0
+offset_top = -36.0
+offset_right = -103.0
+offset_bottom = -4.0
+text = "Hide Sponge"
+
+[node name="Button" type="Button" parent="GUI/Control"]
+layout_mode = 0
+offset_left = -91.0
+offset_top = -37.0
+offset_right = 1.0
+offset_bottom = -5.0
+text = "Subdivide"
+
+[node name="ConfirmGrid" type="Button" parent="GUI/Control"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -37.0
+offset_right = 194.0
+offset_bottom = -6.0
+text = "Confirm Knot Diagram"
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.7112)
+light_color = Color(0.717647, 0.462745, 0.866667, 1)
+light_energy = 13.679
+
+[connection signal="pressed" from="GUI/Control/HideSponge" to="MengerSponge" method="_on_hide_sponge_pressed"]
+[connection signal="pressed" from="GUI/Control/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GUI/Control/ConfirmGrid" to="GUI/KnotDiagram" method="_on_confirm_grid_pressed"]

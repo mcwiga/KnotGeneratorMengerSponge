@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://dca2s3tb147x2"]
+
+[ext_resource type="Script" path="res://MengerSponge.gd" id="1_sthmw"]
+[ext_resource type="BoxMesh" uid="uid://dtsabemg0k40n" path="res://Cube.tres" id="2_xr8qr"]
+[ext_resource type="Script" path="res://CreateKnot.gd" id="3_mmp2q"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_ohqfc"]
+transform_format = 1
+mesh = ExtResource("2_xr8qr")
+
+[node name="MengerSponge" type="Node3D"]
+script = ExtResource("1_sthmw")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_ohqfc")
+
+[node name="Knot" type="Node" parent="."]
+script = ExtResource("3_mmp2q")

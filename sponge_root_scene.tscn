@@ -1,0 +1,121 @@
+[gd_scene load_steps=8 format=3 uid="uid://doj584jk4lg3s"]
+
+[ext_resource type="Script" path="res://main_scene.gd" id="1_dugcx"]
+[ext_resource type="PackedScene" uid="uid://dca2s3tb147x2" path="res://menger_sponge.tscn" id="2_pev6t"]
+[ext_resource type="Script" path="res://Camera3D.gd" id="3_783oh"]
+[ext_resource type="Script" path="res://2DDrawingScript.gd" id="4_wgsr8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dcxo4"]
+sky_top_color = Color(0.807843, 0.517647, 0, 1)
+sky_horizon_color = Color(0.764706, 0.843137, 0.898039, 1)
+sky_curve = 0.184672
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.298039, 0.305882, 0.313726, 1)
+ground_curve = 0.0918961
+sun_angle_max = 10.0
+sun_curve = 0.212132
+
+[sub_resource type="Sky" id="Sky_bd71k"]
+sky_material = SubResource("ProceduralSkyMaterial_dcxo4")
+
+[sub_resource type="Environment" id="Environment_bfkye"]
+background_mode = 1
+background_color = Color(0.313726, 0.360784, 0.552941, 1)
+sky = SubResource("Sky_bd71k")
+ambient_light_source = 2
+ambient_light_color = Color(0.792157, 0.635294, 0.596078, 1)
+ambient_light_energy = 2.0
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="SpongeRootScene" type="Node3D"]
+script = ExtResource("1_dugcx")
+
+[node name="MengerSponge" parent="." instance=ExtResource("2_pev6t")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, -1.719)
+script = ExtResource("3_783oh")
+
+[node name="KnotDiagram" type="Node2D" parent="."]
+position = Vector2(8, 0)
+script = ExtResource("4_wgsr8")
+
+[node name="GUI" type="Node" parent="."]
+
+[node name="Control" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HideSponge" type="Button" parent="GUI/Control"]
+layout_mode = 0
+offset_left = -208.0
+offset_top = -36.0
+offset_right = -103.0
+offset_bottom = -4.0
+text = "Hide Sponge"
+
+[node name="Button" type="Button" parent="GUI/Control"]
+layout_mode = 0
+offset_left = -91.0
+offset_top = -37.0
+offset_right = 1.0
+offset_bottom = -5.0
+text = "Subdivide"
+
+[node name="ConfirmGrid" type="Button" parent="GUI/Control"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -37.0
+offset_right = 120.0
+offset_bottom = -6.0
+text = "Create Knot"
+
+[node name="ShowGrid" type="CheckButton" parent="GUI/Control"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -35.0
+offset_right = 176.0
+offset_bottom = -11.0
+
+[node name="Lighting" type="Node" parent="."]
+
+[node name="FrontBottom" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(-0.98576, 0.035114, -0.164449, 0.0724655, 0.971193, -0.227007, 0.151741, -0.235691, -0.959909, -0.375981, -0.0949239, -4.44367)
+light_color = Color(0.909804, 0.807843, 0.466667, 1)
+light_energy = 1.196
+shadow_enabled = true
+
+[node name="FrontTop" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(-0.98576, 0.0351139, -0.16445, -0.0390321, 0.903465, 0.426881, 0.163564, 0.427221, -0.889229, -0.00075376, 2.30705, -2.70354)
+light_color = Color(0.984314, 0.854902, 0.54902, 1)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Back" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(-0.999333, 0.016939, 0.032366, -0.0245405, -0.967595, -0.251312, 0.0270602, -0.251939, 0.967365, 0.191291, -0.0949239, 2.64869)
+light_color = Color(0.984314, 0.854902, 0.54902, 1)
+light_energy = 1.652
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting"]
+light_color = Color(0.878431, 0.772549, 0.596078, 1)
+light_energy = 0.407
+omni_range = 1.142
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+environment = SubResource("Environment_bfkye")
+
+[connection signal="pressed" from="GUI/Control/HideSponge" to="MengerSponge" method="_on_hide_sponge_pressed"]
+[connection signal="pressed" from="GUI/Control/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GUI/Control/ConfirmGrid" to="KnotDiagram" method="_on_confirm_grid_pressed"]
+[connection signal="toggled" from="GUI/Control/ShowGrid" to="KnotDiagram" method="_on_show_grid_toggled"]
